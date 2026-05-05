@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Wow × RDC — Roadmap IA 36 mois</title>
+<style>
+  /* ============================================================
+     WOW DESIGN TOKENS
+     ============================================================ */
+  :root {
+    --wow-ink:        #0E0E10;
+    --wow-ink-2:      #17171B;
+    --wow-ink-3:      #22222A;
+    --wow-paper:      #FFFFFF;
+
+    --wow-violet-deep: #2B1A6B;
+    --wow-violet:      #3D2A8C;
+    --wow-blue:        #5B6BFF;
+    --wow-violet-mid:  #6B4FE8;
+    --wow-magenta:     #E94FC8;
+    --wow-rose:        #F86EA9;
+    --wow-rose-soft:   #F5B8D8;
+    --wow-cyan:        #7FE5D4;
+    --wow-orange:      #F88F4F;
+
+    --wow-grad-brand:   linear-gradient(135deg, #2B1A6B 0%, #6B4FE8 45%, #E94FC8 100%);
+    --wow-grad-warm:    linear-gradient(135deg, #3D2A8C 0%, #E94FC8 60%, #F86EA9 100%);
+    --wow-grad-cool:    linear-gradient(135deg, #2B1A6B 0%, #5B6BFF 50%, #7FE5D4 100%);
+
+    /* Couleurs phases (linear gradients horizontaux) */
+    --grad-phase-1: linear-gradient(90deg, #5B6BFF 0%, #7FE5D4 100%);
+    --grad-phase-2: linear-gradient(90deg, #6B4FE8 0%, #E94FC8 100%);
+    --grad-phase-3: linear-gradient(90deg, #E94FC8 0%, #F86EA9 100%);
+    --grad-phase-4: linear-gradient(90deg, #F86EA9 0%, #F88F4F 100%);
+
+    --color-phase-1: #5B6BFF;
+    --color-phase-2: #6B4FE8;
+    --color-phase-3: #E94FC8;
+    --color-phase-4: #F88F4F;
+
+    --wow-gray-100: #F2F2F4;
+    --wow-gray-200: #E5E5E9;
+    --wow-gray-300: #C9C9D0;
+    --wow-gray-500: #9A9AA3;
+    --wow-gray-700: #5C5C66;
+
+    --wow-font-primary: 'Supreme', 'Helvetica Neue', Arial, sans-serif;
+
+    --wow-radius-sm:   6px;
+    --wow-radius-md:   12px;
+    --wow-radius-lg:   20px;
+    --wow-radius-pill: 999px;
+
+    --wow-shadow-card:     0 1px 2px rgba(14,14,16,.06), 0 8px 24px rgba(14,14,16,.08);
+    --wow-shadow-elevated: 0 2px 4px rgba(14,14,16,.10), 0 16px 48px rgba(14,14,16,.18);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%;
+    background: var(--wow-paper);
+    font-family: var(--wow-font-primary);
+    color: var(--wow-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    padding: 32px 24px;
+    min-height: 100vh;
+  }
+
+  /* ============================================================
+     LAYOUT — page full document (pas 16:9)
+     ============================================================ */
+  .doc {
+    max-width: 1320px;
+    margin: 0 auto;
+    background: var(--wow-paper);
+    position: relative;
+  }
+  .doc > * { position: relative; z-index: 1; }
+
+  /* ============================================================
+     HEADER
+     ============================================================ */
+  .header {
+    padding: 56px 64px 40px;
+    border-bottom: 1px solid var(--wow-gray-200);
+  }
+  .eyebrow {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--wow-gray-700);
+    margin-bottom: 14px;
+  }
+  .eyebrow .grad {
+    background: var(--wow-grad-brand);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  h1.title {
+    font-size: 46px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    color: var(--wow-ink);
+    margin-bottom: 14px;
+    max-width: 920px;
+  }
+  h1.title .grad {
+    background: var(--wow-grad-warm);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .subtitle {
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--wow-gray-700);
+    max-width: 820px;
+    font-style: italic;
+  }
+
+  /* Timeline horizontale en haut du doc */
+  .timeline {
+    margin-top: 36px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    align-items: center;
+  }
+  .timeline-step {
+    text-align: center;
+    padding: 14px 10px;
+    border-radius: var(--wow-radius-md);
+    background: var(--wow-paper);
+    border: 1px solid var(--wow-gray-200);
+    position: relative;
+  }
+  .timeline-step .num {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+    color: var(--wow-gray-700);
+  }
+  .timeline-step .lbl {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--wow-ink);
+    margin-bottom: 2px;
+  }
+  .timeline-step .period {
+    font-size: 11px;
+    color: var(--wow-gray-500);
+  }
+  .timeline-step.s1 .num { color: var(--color-phase-1); }
+  .timeline-step.s2 .num { color: var(--color-phase-2); }
+  .timeline-step.s3 .num { color: var(--color-phase-3); }
+  .timeline-step.s4 .num { color: var(--color-phase-4); }
+
+  /* ============================================================
+     PHASES — Section de chaque phase
+     ============================================================ */
+  .phases {
+    padding: 48px 64px 56px;
+  }
+
+  .phase {
+    margin-bottom: 56px;
+    position: relative;
+  }
+  .phase:last-child { margin-bottom: 0; }
+
+  .phase-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--wow-gray-200);
+  }
+  .phase-num {
+    flex-shrink: 0;
+    width: 64px;
+    height: 64px;
+    border-radius: var(--wow-radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--wow-paper);
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .phase.p1 .phase-num { background: var(--grad-phase-1); }
+  .phase.p2 .phase-num { background: var(--grad-phase-2); }
+  .phase.p3 .phase-num { background: var(--grad-phase-3); }
+  .phase.p4 .phase-num { background: var(--grad-phase-4); }
+
+  .phase-meta {
+    flex: 1;
+  }
+  .phase-eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .phase.p1 .phase-eyebrow { color: var(--color-phase-1); }
+  .phase.p2 .phase-eyebrow { color: var(--color-phase-2); }
+  .phase.p3 .phase-eyebrow { color: var(--color-phase-3); }
+  .phase.p4 .phase-eyebrow { color: var(--color-phase-4); }
+
+  .phase-title {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+    color: var(--wow-ink);
+    margin-bottom: 8px;
+  }
+  .phase-tagline {
+    font-size: 15px;
+    color: var(--wow-gray-700);
+    font-style: italic;
+    line-height: 1.5;
+  }
+
+  .phase-period-tag {
+    flex-shrink: 0;
+    padding: 8px 14px;
+    border-radius: var(--wow-radius-pill);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--wow-paper);
+    align-self: flex-start;
+    margin-top: 6px;
+  }
+  .phase.p1 .phase-period-tag { background: var(--color-phase-1); }
+  .phase.p2 .phase-period-tag { background: var(--color-phase-2); }
+  .phase.p3 .phase-period-tag { background: var(--color-phase-3); }
+  .phase.p4 .phase-period-tag { background: var(--color-phase-4); }
+
+  /* Modules grid - 2 colonnes pour bien lire */
+  .modules {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .modules.three { grid-template-columns: repeat(3, 1fr); }
+  .modules.one { grid-template-columns: 1fr; }
+
+  .module {
+    background: var(--wow-paper);
+    border: 1px solid var(--wow-gray-200);
+    border-radius: var(--wow-radius-md);
+    padding: 22px 22px 20px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--wow-shadow-card);
+  }
+  .module::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .phase.p1 .module::before { background: var(--grad-phase-1); }
+  .phase.p2 .module::before { background: var(--grad-phase-2); }
+  .phase.p3 .module::before { background: var(--grad-phase-3); }
+  .phase.p4 .module::before { background: var(--grad-phase-4); }
+
+  .module-header {
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--wow-gray-100);
+  }
+  .module-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--wow-gray-500);
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .module-eyebrow .num {
+    font-weight: 700;
+  }
+  .phase.p1 .module-eyebrow .num { color: var(--color-phase-1); }
+  .phase.p2 .module-eyebrow .num { color: var(--color-phase-2); }
+  .phase.p3 .module-eyebrow .num { color: var(--color-phase-3); }
+  .phase.p4 .module-eyebrow .num { color: var(--color-phase-4); }
+
+  .module-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--wow-ink);
+    line-height: 1.25;
+    letter-spacing: -0.005em;
+  }
+
+  .module ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .module li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 7px 0;
+    border-bottom: 1px dashed var(--wow-gray-100);
+  }
+  .module li:last-child { border-bottom: 0; padding-bottom: 0; }
+
+  .item-bullet {
+    flex-shrink: 0;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    margin-top: 8px;
+  }
+  .phase.p1 .item-bullet { background: var(--color-phase-1); }
+  .phase.p2 .item-bullet { background: var(--color-phase-2); }
+  .phase.p3 .item-bullet { background: var(--color-phase-3); }
+  .phase.p4 .item-bullet { background: var(--color-phase-4); }
+
+  .item-content {
+    flex: 1;
+    min-width: 0;
+  }
+  .item-label {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--wow-ink);
+    line-height: 1.35;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .item-desc {
+    font-size: 12px;
+    color: var(--wow-gray-700);
+    line-height: 1.5;
+    margin-top: 3px;
+    font-style: italic;
+  }
+
+  .ai-tag {
+    display: inline-flex;
+    align-items: center;
+    height: 17px;
+    padding: 0 7px;
+    border-radius: var(--wow-radius-pill);
+    background: var(--wow-grad-warm);
+    color: var(--wow-paper);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+  }
+
+  /* Petit message en pied de phase (italic) */
+  .phase-note {
+    margin-top: 18px;
+    padding: 12px 18px;
+    background: var(--wow-paper);
+    border-radius: var(--wow-radius-sm);
+    font-size: 12.5px;
+    color: var(--wow-gray-700);
+    font-style: italic;
+    line-height: 1.5;
+    border-left: 3px solid;
+  }
+  .phase.p1 .phase-note { border-left-color: var(--color-phase-1); }
+  .phase.p2 .phase-note { border-left-color: var(--color-phase-2); }
+  .phase.p3 .phase-note { border-left-color: var(--color-phase-3); }
+  .phase.p4 .phase-note { border-left-color: var(--color-phase-4); }
+
+  /* ============================================================
+     FOOTER
+     ============================================================ */
+  .footer {
+    padding: 36px 64px 48px;
+    border-top: 1px solid var(--wow-gray-200);
+    background: var(--wow-paper);
+    text-align: center;
+  }
+  .footer-quote {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--wow-ink);
+    line-height: 1.4;
+    margin-bottom: 8px;
+    letter-spacing: -0.005em;
+  }
+  .footer-quote .grad {
+    background: var(--wow-grad-brand);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .footer-meta {
+    font-size: 11px;
+    color: var(--wow-gray-500);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-top: 12px;
+  }
+
+  /* Responsive — sur écran réduit */
+  @media (max-width: 900px) {
+    .modules { grid-template-columns: 1fr; }
+    .modules.three { grid-template-columns: 1fr; }
+    .header, .phases, .footer { padding-left: 32px; padding-right: 32px; }
+    h1.title { font-size: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="doc">
+
+  <!-- ====== HEADER ====== -->
+  <div class="header">
+    <div class="eyebrow"><span class="grad">Wow × Rhône Dental Clinic</span> · Engineered in Switzerland 🇨🇭</div>
+    <h1 class="title">Roadmap IA — <span class="grad">36 mois</span>.</h1>
+
+    <div class="timeline">
+      <div class="timeline-step s1">
+        <div class="num">Phase 01</div>
+        <div class="lbl">Fondations Data / IA</div>
+        <div class="period">Mois 1 — 12</div>
+      </div>
+      <div class="timeline-step s2">
+        <div class="num">Phase 02</div>
+        <div class="lbl">Accélération co. &amp; mkt</div>
+        <div class="period">Mois 13 — 18</div>
+      </div>
+      <div class="timeline-step s3">
+        <div class="num">Phase 03</div>
+        <div class="lbl">Automatisation contenus</div>
+        <div class="period">Mois 19 — 24</div>
+      </div>
+      <div class="timeline-step s4">
+        <div class="num">Phase 04</div>
+        <div class="lbl">Aller plus loin dans l'IA</div>
+        <div class="period">Mois 25 et au-delà</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== PHASES ====== -->
+  <div class="phases">
+
+    <!-- ============================================
+         PHASE 01 — FONDATIONS ERP & IA OPÉRATIONNELLE
+         ============================================ -->
+    <section class="phase p1">
+      <div class="phase-head">
+        <div class="phase-num">01</div>
+        <div class="phase-meta">
+          <div class="phase-eyebrow">Phase 01 · Fondations Data / IA</div>
+          <h2 class="phase-title">Fondations Data &amp; IA — le cerveau IA de la clinique.</h2>
+          <p class="phase-tagline">On installe le socle data unifié et les briques IA qui changent le quotidien dès le premier jour.</p>
+        </div>
+        <div class="phase-period-tag">Mois 1 — 12</div>
+      </div>
+
+      <div class="modules">
+        <!-- Module 1 -->
+        <div class="module">
+          <div class="module-header">
+            <div class="module-eyebrow"><span class="num">01</span> · Cœur ERP</div>
+            <div class="module-title">ERP intelligent</div>
+          </div>
+          <ul>
+            <li>
+              <span class="item-bullet"></span>
+              <div class="item-content">
+                <div class="item-label">Données patient unifiées, contrôlée et pensée IA (solution propriétaire)</div>
+                <div class="item-desc">Dossier médical, historique, signaux relationnels — un seul écran, une seule source.</div>
+              </div>
+            </li>
+            <li>
+              <span class="item-bullet"></span>
+              <div class="item-content">
+                <div class="item-label">Facturation &amp; comptabilité Suisse</div>
+                <div class="item-desc">SSO/DENTOTAR, TARMED, QR-facture ISO 20022, exports CMD &amp; centres de confiance.</div>
+              </div>
+            </li>
+            <li>
+              <span class="item-bullet"></span>
+              <div class="item-content">
+                <div class="item-label">Analytics direction</div>
+                <div class="item-desc">Cockpit temps réel — 100% des Should + 60% des Could de la cartographie validée.</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Module 2 -->
+        <div class="module">
+          <div class="module-header">
+            <div class="module-eyebrow"><span class="num">02</span> · Patient</div>
+            <div class="module-title">CRM intelligent — fiche 360°</div>
+          </div>
+          <ul>
+            <li>
+              <span class="item-bullet"></span>
+              <div class="item-content">
+                <div class="item-label">Personnalisation niveau 1 <span class="ai-tag">IA</span></div>
+                <div class="item-desc">Communication personnalisée par langue (FR/DE/IT/EN), genre et segmentation patient.</div>
+              </div>
+            </li>
+            <li>
+              <span class="item-bullet"></span>
+              <div class="item-content">
+                <div class="item-label">Recherche en langage naturel <span class="ai-tag">IA</span></div>
+                <div class="item-desc">"Trouve le patient avec une couronne posée en mars" — LLM intégré.</div>
+              </div>
+            </li>
+            <li>
+              <span class="item-bullet"></span>
+              <div class="item-content">
+                <div class="item-label">Vue 360° &amp; assistance commerciale <span class="ai-tag">IA</span></div>
+                <div class="item-desc">L'IA résume le patient et suggère les bons sujets et actes à proposer.</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Module 3 -->
+        <div class="module">
+          <div class="module-header">
+            <div class="module-eyebrow"><span class="num">03</span> · Acquisition</div>
+            <div class="module-title">Réservation en ligne</div>
+          </div>
+          <ul>
+            <li>
+              <span class="item-bullet"></span>
+              <div class="item-content">
+                <div class="item-label">Briques OneDoc + Google</div>
+                <div class="item-desc">Sync 24/7 avec l'agenda, bouton "Réserver" sur Google Maps et Search.</div>
+              </div>
+            </li>
+            <li>
+              <span class="item-bullet"></span>
+              <div class="item-content">
+                <div class="item-label">Optimisation des créneaux <span class="ai-tag">IA</span></div>
+                <div class="item-desc">L'IA propose le meilleur créneau selon durée et profil du patient.</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Module 4 -->
+        <div class="module">
+          <div class="module-header">
+            <div class="module-eyebrow"><span class="num">04</span> · Patient</div>
+            <div class="module-title">Anamnèse digitale</div>
+          </div>
+          <ul>
+            <li>
+              <span class="item-bullet"></span>
+              <div class="item-content">
+                <div class="item-label">Saisie automatique dans l'ERP</div>
+                <div class="item-desc">Le patient remplit avant ou sur place ; les données alimentent directement le dossier.</div>
+              </div>
+            </li>
+            <li>
+              <span class="item-bullet"></span>
+              <div class="item-content">
+                <div class="item-label">Multilingue FR / DE / IT / EN <span class="ai-tag">IA</span></div>
+                <div class="item-desc">Adaptation automatique de la langue et du ton selon le profil patient.</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Module 5 -->
+        <div class="module">
+          <div class="module-header">
+            <div class="module-eyebrow"><span class="num">05</span> · Réputation</div>
+            <div class="module-title">NPS &amp; e-réputation</div>
+          </div>
+          <ul>
+            <li>
+              <span class="item-bullet"></span>
+              <div class="item-content">
+                <div class="item-label">Capté à chaud, rattaché au dossier</div>
+                <div class="item-desc">Question NPS post-RDV, lien avec la fiche patient, identification des promoteurs.</div>
+              </div>
+            </li>
+            <li>
+              <span class="item-bullet"></span>
+              <div class="item-content">
+                <div class="item-label">Gestion proactive Google &amp; plateformes</div>
+                <div class="item-desc">L'équipe ne sollicite que les patients vraiment satisfaits — pas de spam, pas de risque.</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Module 6 -->
+        <div class="module">
+          <div class="module-header">
+            <div class="module-eyebrow"><span class="num">06</span> · Présence</div>
+            <div class="module-title">Refonte site web</div>
+          </div>
+          <ul>
+            <li>
+              <span class="item-bullet"></span>
+              <div class="item-content">
+                <div class="item-label">Landing page premium</div>
+                <div class="item-desc">Refonte complète sous forme de landing page conversion-first, alignée DA RDC.</div>
+              </div>
+            </li>
+            <li>
+              <span class="item-bullet"></span>
+              <div class="item-content">
+                <div class="item-label">Système de réservation "maison"</div>
+                <div class="item-desc">Bloc de réservation propre, intégré à l'ERP, sans dépendance technique externe.</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="phase-note">À la fin de la Phase 01, RDC dispose d'un socle data unifié, d'un ERP IA intelligent en production et d'un premier niveau de personnalisation client. C'est la fondation sur laquelle les phases suivantes vont s'appuyer.</div>
+    </section>
+
+    <!-- ============================================
+         PHASE 02 — ACTIVATION COMMERCIALE & VISIBILITÉ
+         ============================================ -->
+    <section class="phase p2">
+      <div class="phase-head">
+        <div class="phase-num">02</div>
+        <div class="phase-meta">
+          <div class="phase-eyebrow">Phase 02 · Accélération commerciale &amp; marketing</div>
+          <h2 class="phase-title">Accélération commerciale &amp; marketing.</h2>
+          <p class="phase-tagline">Le socle est en place. On active maintenant les leviers de croissance et la performance commerciale.</p>
+        </div>
+        <div class="phase-period-tag">Mois 13 — 18</div>
+      </div>
+
+      <div class="modules">
+        <!-- Module 1 -->
+        <div class="module">
+          <div class="module-header">
+            <div class="module-eyebrow"><span class="num">01</span> · Patient</div>
+            <div class="module-title">CRM intelligent — niveau 2</div>
+          </div>
+          <ul>
+            <li>
+              <span class="item-bullet"></span>
+              <div class="item-content">
+                <div class="item-label">Personnalisation plus forte des messages <span class="ai-tag">IA</span></div>
+                <div class="item-desc">Communication adaptée au dossier médical : antécédents, traitements en cours, pathologies.</div>
+              </div>
+            </li>
+            <li>
+              <span class="item-bullet"></span>
+              <div class="item-content">
+                <div class="item-label">Next-Best-Action <span class="ai-tag">IA</span></div>
+                <div class="item-desc">L'IA suggère la prochaine action pertinente pour chaque patient, en fonction de son parcours.</div>
+              </div>
+            </li>
+            <li>
+              <span class="item-bullet"></span>
+              <div class="item-content">
+                <div class="item-label">Prédiction du churn <span class="ai-tag">IA</span></div>
+                <div class="item-desc">L'IA détecte les patients à risque de partir avant qu'ils ne le fassent — relance ciblée.</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Module 2 -->
+        <div class="module">
+          <div class="module-header">
+            <div class="module-eyebrow"><span class="num">02</span> · Acquisition</div>
+            <div class="module-title">Campagnes Search automatisées</div>
+          </div>
+          <ul>
+            <li>
+              <span class="item-bullet"></span>
+              <div class="item-content">
+                <div class="item-label">Google Ads pilotés par IA <span class="ai-tag">IA</span></div>
+                <div class="item-desc">Optimisation continue des enchères, mots-clés et copies selon les conversions réelles.</div>
+              </div>
+            </li>
+            <li>
+              <span class="item-bullet"></span>
+              <div class="item-content">
+                <div class="item-label">Tracking sources d'acquisition</div>
+                <div class="item-desc">Savoir précisément d'où vient chaque nouveau patient et quel canal a le meilleur ROI.</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Module 3 -->
+        <div class="module">
+          <div class="module-header">
+            <div class="module-eyebrow"><span class="num">03</span> · Marketing</div>
+            <div class="module-title">Marketing performance</div>
+          </div>
+          <ul>
+            <li>
+              <span class="item-bullet"></span>
+              <div class="item-content">
+                <div class="item-label">Fichiers lookalike anonymisés <span class="ai-tag">IA</span></div>
+                <div class="item-desc">La connaissance client génère des fichiers "jumeaux" pour Meta &amp; Google Ads — sans exposer les données.</div>
+              </div>
+            </li>
+            <li>
+              <span class="item-bullet"></span>
+              <div class="item-content">
+                <div class="item-label">Scoring des prospects <span class="ai-tag">IA</span></div>
+                <div class="item-desc">L'IA priorise les prospects à plus fort potentiel de conversion pour l'équipe d'accueil.</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Module 4 -->
+        <div class="module">
+          <div class="module-header">
+            <div class="module-eyebrow"><span class="num">04</span> · Stratégie</div>
+            <div class="module-title">Choix d'engagement</div>
+          </div>
+          <ul>
+            <li>
+              <span class="item-bullet"></span>
+              <div class="item-content">
+                <div class="item-label">Pas de campagnes réseaux sociaux directes</div>
+                <div class="item-desc">Choix volontaire : on ne disperse pas les efforts sur la diffusion, on les concentre sur la qualité du parcours capté.</div>
+              </div>
+            </li>
+            <li>
+              <span class="item-bullet"></span>
+              <div class="item-content">
+                <div class="item-label">Focus sur la qualité de conversion</div>
+                <div class="item-desc">Mieux vaut 100 prospects qualifiés convertis qu'un million d'impressions sans suite.</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="phase-note">À la fin de la Phase 02, RDC pilote son acquisition au lieu de la subir. Chaque CHF dépensé en marketing rapporte un patient identifié, suivi et mesuré.</div>
+    </section>
+
+    <!-- ============================================
+         PHASE 03 — RÉSERVATION & CONTENUS IA
+         ============================================ -->
+    <section class="phase p3">
+      <div class="phase-head">
+        <div class="phase-num">03</div>
+        <div class="phase-meta">
+          <div class="phase-eyebrow">Phase 03 · Automatisation des contenus marketing</div>
+          <h2 class="phase-title">Automatisation des contenus marketing.</h2>
+          <p class="phase-tagline">RDC produit son propre contenu, à grande échelle, avec ses praticiens — sans tournage, sans agence.</p>
+        </div>
+        <div class="phase-period-tag">Mois 19 — 24</div>
+      </div>
+
+      <div class="modules one">
+        <!-- Module 1 -->
+        <div class="module">
+          <div class="module-header">
+            <div class="module-eyebrow"><span class="num">01</span> · Création de contenus</div>
+            <div class="module-title">Création de contenus automatisée par l'IA</div>
+          </div>
+          <ul>
+            <li>
+              <span class="item-bullet"></span>
+              <div class="item-content">
+                <div class="item-label">Avatars praticiens en vidéo ou autre mécanisme d'automatisation de contenus (TBD) <span class="ai-tag">IA</span></div>
+                <div class="item-desc">Les praticiens RDC produisent des vidéos pédagogiques en quelques minutes, sans plateau ni équipe technique. Une banque de contenu vivante, multilingue, mise à jour en continu.</div>
+              </div>
+            </li>
+            <li>
+              <span class="item-bullet"></span>
+              <div class="item-content">
+                <div class="item-label">Co-construction avec RDC</div>
+                <div class="item-desc">Les cas d'usage et les contenus sont définis ensemble. Wow apporte la techno et la méthode ; RDC apporte la connaissance métier et le ton.</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="phase-note">À la fin de la Phase 03, RDC dispose d'outils d'automatisation de certains contenus de communication qui scale sans coût marginal et renforce sa notoriété auprès des patients comme des praticiens.</div>
+    </section>
+
+    <!-- ============================================
+         PHASE 04 — INNOVATION CONTINUE
+         ============================================ -->
+    <section class="phase p4">
+      <div class="phase-head">
+        <div class="phase-num">04</div>
+        <div class="phase-meta">
+          <div class="phase-eyebrow">Phase 04 · Aller plus loin dans l'IA</div>
+          <h2 class="phase-title">Aller plus loin dans l'IA — de nouveaux services.</h2>
+          <p class="phase-tagline">À partir du mois 25, la roadmap est volontairement non figée. Elle vit, se construit, s'adapte aux opportunités.</p>
+        </div>
+        <div class="phase-period-tag">Mois 25 et au-delà</div>
+      </div>
+
+      <div class="modules">
+        <!-- Module 1 -->
+        <div class="module">
+          <div class="module-header">
+            <div class="module-eyebrow"><span class="num">01</span> · Gouvernance</div>
+            <div class="module-title">Roadmap vivante</div>
+          </div>
+          <ul>
+            <li>
+              <span class="item-bullet"></span>
+              <div class="item-content">
+                <div class="item-label">Co-construction trimestrielle</div>
+                <div class="item-desc">Comité produit RDC × Wow tous les 3 mois. Les priorités RDC structurent la roadmap, pas l'inverse.</div>
+              </div>
+            </li>
+            <li>
+              <span class="item-bullet"></span>
+              <div class="item-content">
+                <div class="item-label">Backlog priorisé ensemble</div>
+                <div class="item-desc">Chaque trimestre, les associés RDC valident la liste des features à développer ; attention les grosses évolutions pourront faire apparaitre des chiffrages nouveaux — à définir/valider ensemble.</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Module 2 -->
+        <div class="module">
+          <div class="module-header">
+            <div class="module-eyebrow"><span class="num">02</span> · Veille</div>
+            <div class="module-title">Veille active IA dentaires &amp; santé</div>
+          </div>
+          <ul>
+            <li>
+              <span class="item-bullet"></span>
+              <div class="item-content">
+                <div class="item-label">Recommandations d'intégration</div>
+                <div class="item-desc">Quand une techno externe est mature, Wow propose et instruit son intégration au socle RDC.</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Module 3 -->
+        <div class="module">
+          <div class="module-header">
+            <div class="module-eyebrow"><span class="num">03</span> · Évolutions</div>
+            <div class="module-title">Nouvelles fonctionnalités</div>
+          </div>
+          <ul>
+            <li>
+              <span class="item-bullet"></span>
+              <div class="item-content">
+                <div class="item-label">Selon priorités RDC</div>
+                <div class="item-desc">Chaque feature développée pour RDC est exclusive 6 mois avant d'être proposée à d'autres clients (éventuels).</div>
+              </div>
+            </li>
+            <li>
+              <span class="item-bullet"></span>
+              <div class="item-content">
+                <div class="item-label">Selon opportunités technologiques</div>
+                <div class="item-desc">Quand le marché ouvre une nouvelle capacité (modèles plus puissants, baisse de prix tokens, nouveaux usages), on l'intègre.</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Module 4 -->
+        <div class="module">
+          <div class="module-header">
+            <div class="module-eyebrow"><span class="num">04</span> · Posture</div>
+            <div class="module-title">Volontairement non figé</div>
+          </div>
+          <ul>
+            <li>
+              <span class="item-bullet"></span>
+              <div class="item-content">
+                <div class="item-label">24 mois en avant : trop loin pour figer la tech</div>
+                <div class="item-desc">Le rythme d'innovation IA est tel qu'aucune roadmap à 3 ans n'est crédible aujourd'hui. Mieux vaut un cadre clair et une exécution agile.</div>
+              </div>
+            </li>
+            <li>
+              <span class="item-bullet"></span>
+              <div class="item-content">
+                <div class="item-label">Engagement de moyens, pas de catalogue</div>
+                <div class="item-desc">Wow s'engage sur l'effort de R&amp;D, l'accompagnement stratégique et la veille — pas sur une liste figée de fonctionnalités.</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="phase-note">La Phase 04 transforme la relation : on n'est plus dans une logique client / fournisseur, mais dans un partenariat de transformation continue, ajusté chaque trimestre.</div>
+    </section>
+
+  </div>
+
+  <!-- ====== FOOTER ====== -->
+  <div class="footer">
+    <div class="footer-quote">Une roadmap qui se déploie <span class="grad">par paliers</span>.<br>Chaque phase repose sur la précédente, sans rupture pour la clinique.</div>
+    <div class="footer-meta">Wow × Rhône Dental Clinic · Roadmap 36 mois · v1.0 · Mai 2026</div>
+  </div>
+
+</div>
+
+</body>
+</html>
